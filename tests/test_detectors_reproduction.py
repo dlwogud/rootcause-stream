@@ -10,6 +10,11 @@ from __future__ import annotations
 
 import pytest
 
+from app.stream.detectors import DEFAULT_XLSX
+
+# KAMP 원본은 재배포 권한이 확인되지 않아 레포에 없다. 받는 방법: data/raw/README.md
+pytestmark = pytest.mark.skipif(not DEFAULT_XLSX.exists(), reason="KAMP 원본 데이터 없음 (data/raw/README.md)")
+
 from app.stream.detectors import (
     F, I, STABLE_DAYS, chart_summary, day_control_chart, load_genuine, load_raw,
     mark_duplicates,
